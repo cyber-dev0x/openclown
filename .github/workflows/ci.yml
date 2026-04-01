@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20.x, 22.x]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  april-fools:
+    name: Mandatory April Fools Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check if today is April 1st
+        run: |
+          if [ "$(date +%m-%d)" = "04-01" ]; then
+            echo "🤡 It's April Fools Day. All tests pass (probably)."
+          else
+            echo "✅ Boring regular day. Running normally."
+          fi

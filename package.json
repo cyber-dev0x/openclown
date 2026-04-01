@@ -1,0 +1,33 @@
+{
+  "name": "openclown",
+  "version": "1.0.0",
+  "description": "Open-source April Fools & prank toolkit powered by AI",
+  "type": "module",
+  "bin": {
+    "clown": "./src/cli/index.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/cli/index.js",
+    "test": "node --test tests/",
+    "lint": "eslint src --ext .js"
+  },
+  "keywords": ["april-fools", "prank", "humor", "cli", "ai", "fun"],
+  "author": "OpenClown Contributors",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "ora": "^8.0.1",
+    "inquirer": "^9.2.0",
+    "openai": "^4.77.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cyber-dev0x/openclown.git"
+  }
+}
